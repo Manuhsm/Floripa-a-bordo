@@ -26,6 +26,7 @@ function MapPage() {
   const [originQuery, setOriginQuery] = useState("");
   const [destQuery, setDestQuery] = useState("");
   const [focused, setFocused] = useState<"origin" | "destination" | null>(null);
+  const [mapActive, setMapActive] = useState(false);
 
   const activeQuery = focused === "origin" ? originQuery : destQuery;
   const matches = useMemo<Terminal[]>(() => {
