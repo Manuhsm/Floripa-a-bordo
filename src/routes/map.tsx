@@ -79,7 +79,7 @@ function MapPage() {
       </div>
 
       {/* Top bar */}
-      <div className="relative z-10 px-4 pt-12">
+      <div className="relative px-4 pt-12" style={{ zIndex: 1000 }}>
         <div className="glass rounded-2xl shadow-card border border-white/40 flex items-center gap-2 p-2">
           <button onClick={() => navigate({ to: "/home" })} className="size-9 grid place-items-center rounded-xl bg-white/60">
             <ArrowLeft className="size-4" />
@@ -162,8 +162,10 @@ function MapPage() {
       {/* Bottom action */}
       <motion.div
         initial={{ y: 100 }} animate={{ y: 0 }}
-        className="absolute bottom-28 inset-x-4 z-10 space-y-2"
+        className="absolute bottom-28 inset-x-4 space-y-2"
+        style={{ zIndex: 1000 }}
       >
+
         <button className="w-full glass rounded-full py-3 text-sm font-semibold shadow-card border border-white/40 flex items-center justify-center gap-2">
           <Crosshair className="size-4" /> Minha localização
         </button>
