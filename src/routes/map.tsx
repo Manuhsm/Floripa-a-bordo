@@ -64,6 +64,12 @@ function MapPage() {
     if (!origin || !destination) return;
     const best = suggestions[0];
     store.setRoute({ ...best, label: `${origin.label} → ${destination.label}`, path: [origin.coords, destination.coords] });
+    store.addTrip({
+      origin: origin.label,
+      destination: destination.label,
+      originCoords: origin.coords,
+      destinationCoords: destination.coords,
+    });
     navigate({ to: "/route-result" });
   };
 
