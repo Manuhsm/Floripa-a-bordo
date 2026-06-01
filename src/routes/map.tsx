@@ -162,8 +162,10 @@ function MapPage() {
       {/* Bottom action */}
       <motion.div
         initial={{ y: 100 }} animate={{ y: 0 }}
-        className="absolute bottom-28 inset-x-4 z-10 space-y-2"
+        className="absolute bottom-28 inset-x-4 space-y-2"
+        style={{ zIndex: 1000 }}
       >
+
         <button className="w-full glass rounded-full py-3 text-sm font-semibold shadow-card border border-white/40 flex items-center justify-center gap-2">
           <Crosshair className="size-4" /> Minha localização
         </button>
