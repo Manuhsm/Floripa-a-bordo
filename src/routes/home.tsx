@@ -110,6 +110,42 @@ function Home() {
         </div>
       </section>
 
+      {/* Recent trips */}
+      {recentTrips.length > 0 && (
+        <section className="px-5 mt-6">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="font-semibold">Viagens recentes</h2>
+            <button onClick={() => store.clearTrips()} className="text-xs text-muted-foreground">Limpar</button>
+          </div>
+          <div className="space-y-2">
+            {recentTrips.slice(0, 5).map((t) => (
+              <button
+                key={t.id}
+                onClick={() => {
+                  store.setRoute({
+                    ...suggestions[0],
+                    label: `${t.origin} → ${t.destination}`,
+                    path: [t.originCoords, t.destinationCoords],
+                  });
+                  navigate({ to: "/route-result" });
+                }}
+                className="w-full text-left rounded-2xl bg-card border border-border p-3 shadow-card flex items-center gap-3"
+              >
+                <div className="size-9 rounded-xl bg-secondary grid place-items-center text-primary">
+                  <Navigation2 className="size-4" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-semibold truncate">{t.origin} → {t.destination}</div>
+                  <div className="text-[11px] text-muted-foreground">
+                    {new Date(t.createdAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Terminals */}
       <section className="px-5 mt-6">
         <h2 className="font-semibold mb-3">Terminais próximos</h2>
