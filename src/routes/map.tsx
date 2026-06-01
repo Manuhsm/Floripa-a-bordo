@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { MapPin, Navigation2, ArrowLeft, Crosshair, Sparkles, Search, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { MapPin, Navigation2, ArrowLeft, Crosshair, Sparkles, Search, X, Map as MapIcon } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import ClientOnly from "@/components/ClientOnly";
 import FloripaMap from "@/components/FloripaMap";
