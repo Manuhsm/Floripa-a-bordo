@@ -21,7 +21,7 @@ const typeMeta = {
 } as const;
 
 function Home() {
-  const { user } = useApp();
+  const { user, recentTrips } = useApp();
   const navigate = useNavigate();
 
   return (
